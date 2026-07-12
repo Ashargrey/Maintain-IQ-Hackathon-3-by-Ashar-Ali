@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technician Dashboard — MaintainQR</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container dash-shell">
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">QR</span>
+      <span>MaintainQR<small>Technician dashboard</small></span>
+    </a>
+    <div class="topbar__actions">
+      <button class="btn btn--icon" data-theme-toggle onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div id="userChip"></div>
+    </div>
+  </header>
+
+  <div class="stat-grid mt-24" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card"><div class="stat-card__label">Incoming requests</div><div class="stat-card__value" id="statIncoming">0</div></div>
+    <div class="stat-card"><div class="stat-card__label">In progress (mine)</div><div class="stat-card__value" id="statMineProgress">0</div></div>
+    <div class="stat-card"><div class="stat-card__label">Completed (mine)</div><div class="stat-card__value" id="statMineDone">0</div></div>
+  </div>
+
+  <div class="dash-tabs">
+    <button class="active" data-tab="tab-incoming">Incoming</button>
+    <button data-tab="tab-mine">My Requests</button>
+  </div>
+
+  <section id="tab-incoming" class="dash-panel active">
+    <div class="toolbar">
+      <input type="search" id="incomingSearch" placeholder="Search by asset or user…" style="min-width:260px">
+    </div>
+    <div id="incomingList"></div>
+  </section>
+
+  <section id="tab-mine" class="dash-panel">
+    <div class="toolbar">
+      <select id="mineFilter">
+        <option value="all">All statuses</option>
+        <option value="In Progress" selected>In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+    <div id="mineList"></div>
+  </section>
+</div>
+
+<!-- Note / complete modal -->
+<div class="modal-backdrop" id="noteModal" hidden>
+  <div class="modal">
+    <div class="modal__head">
+      <h3>Update request</h3>
+      <button class="btn btn--ghost btn--sm" onclick="closeNoteModal()">✕</button>
+    </div>
+    <div class="field">
+      <label for="noteText">Notes / solution details</label>
+      <textarea id="noteText" placeholder="What did you check? What was the fix?"></textarea>
+    </div>
+    <div class="flex gap-8">
+      <button class="btn btn--outline btn--block" onclick="saveNoteOnly()">Save note</button>
+      <button class="btn btn--primary btn--block" onclick="markCompleted()">Mark completed</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/technician.js"></script>
+<script>initTechnicianDashboard();</script>
+</body>
+</html>

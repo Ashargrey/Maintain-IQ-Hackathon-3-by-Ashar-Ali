@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaintainQR — Smart Maintenance & Reporting</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">QR</span>
+      <span>MaintainQR<small>Asset &amp; maintenance workflow</small></span>
+    </a>
+    <div class="topbar__actions">
+      <button class="btn btn--icon" data-theme-toggle onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn--outline btn--sm">Log in</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero__eyebrow">Work order tag · WO-2291</div>
+      <h1>Every asset gets a tag. Every tag tells its story.</h1>
+      <p class="lead">Stick a QR tag on any printer, AC unit, or lab device. Anyone who scans it sees its full record and can report a fault in seconds — routed straight to the right technician.</p>
+      <div class="hero__ctas">
+        <a href="signup.html?role=admin" class="btn btn--primary">Set up your organization</a>
+        <a href="#roles" class="btn btn--outline">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero__scan-card">
+      <div class="hero__qr-frame" id="heroQr">QR CODE</div>
+      <div class="hero__scan-meta">
+        <div><span>Asset</span><b>Daikin Split AC 1.5T</b></div>
+        <div><span>Location</span><b>Server room</b></div>
+        <div><span>Status</span><b id="heroStatus">Pending</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <div class="section-title">
+      <h2>Three roles, one workflow</h2>
+      <small>PICK YOUR ACCESS POINT</small>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-card__num">ROLE / ADMIN</div>
+        <h3>Admin</h3>
+        <p>Register assets, print QR tags, and watch every report move from pending to resolved across the organization.</p>
+        <div class="role-card__actions">
+          <a href="login.html?role=admin" class="btn btn--outline btn--sm">Log in</a>
+          <a href="signup.html?role=admin" class="btn btn--ghost btn--sm">Sign up</a>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-card__num">ROLE / TECHNICIAN</div>
+        <h3>Technician</h3>
+        <p>Pick up incoming repair requests, update their status, and log the fix so admins and users stay in the loop.</p>
+        <div class="role-card__actions">
+          <a href="login.html?role=technician" class="btn btn--outline btn--sm">Log in</a>
+          <a href="signup.html?role=technician" class="btn btn--ghost btn--sm">Sign up</a>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-card__num">ROLE / USER</div>
+        <h3>User</h3>
+        <p>Scan a tag to see an asset's details, report an issue in one form, and track it through to completion.</p>
+        <div class="role-card__actions">
+          <a href="login.html?role=user" class="btn btn--outline btn--sm">Log in</a>
+          <a href="signup.html?role=user" class="btn btn--ghost btn--sm">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    MaintainQR — runs entirely in your browser. Data is stored locally on this device.
+  </footer>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script>
+  // Rotate the hero status between the three states purely for atmosphere.
+  const states = ['Pending', 'In Progress', 'Completed'];
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % states.length;
+    document.getElementById('heroStatus').textContent = states[i];
+  }, 2600);
+</script>
+</body>
+</html>

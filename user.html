@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User — MaintainQR</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container dash-shell">
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">QR</span>
+      <span>MaintainQR<small>User</small></span>
+    </a>
+    <div class="topbar__actions">
+      <button class="btn btn--icon" data-theme-toggle onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div id="userChip"></div>
+    </div>
+  </header>
+
+  <!-- Scanned product detail view -->
+  <section id="productView" class="mt-32" style="display:none">
+    <div class="product-detail">
+      <div class="product-detail__qr" id="pdQr"></div>
+      <div class="text-center mt-16">
+        <div class="hero__eyebrow" style="justify-content:center" id="pdCategory">Category</div>
+        <h2 class="mt-8" id="pdName">Asset name</h2>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-item"><div class="label">Company</div><div class="value" id="pdCompany">—</div></div>
+        <div class="spec-item"><div class="label">Purchased</div><div class="value" id="pdDate">—</div></div>
+        <div class="spec-item"><div class="label">Price</div><div class="value" id="pdPrice">—</div></div>
+        <div class="spec-item"><div class="label">Notes</div><div class="value mono" style="font-family:var(--font-body);font-weight:400" id="pdDesc">—</div></div>
+      </div>
+
+      <div class="card mt-24">
+        <h3>Report an issue</h3>
+        <form id="reportForm" class="mt-16">
+          <div class="field">
+            <label for="issueText">What's wrong?</label>
+            <textarea id="issueText" placeholder="Describe the issue — sounds, error messages, when it started…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Submit report</button>
+        </form>
+      </div>
+
+      <h3 class="mt-32">Your reports for this asset</h3>
+      <div class="mt-16" id="pdReportHistory"></div>
+
+      <p class="text-center mt-24"><a href="user.html" class="text-dim text-sm">← Back to my dashboard</a></p>
+    </div>
+  </section>
+
+  <!-- Logged-in landing dashboard -->
+  <section id="dashboardView" style="display:none">
+    <div class="section-title mt-24">
+      <h2>Your reports</h2>
+      <small>SCAN A TAG TO REPORT A NEW ISSUE</small>
+    </div>
+    <div class="toolbar mt-16">
+      <select id="myReportsFilter">
+        <option value="all">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+    <div id="myReportsList"></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script>
+  // shared with admin.js — small local copy so user.html doesn't need admin.js
+  function renderQrInto(elId, text, size) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = '';
+    new QRCode(el, { text, width: size, height: size, colorDark: '#12161A', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  }
+</script>
+<script src="js/user.js"></script>
+<script>initUserPage();</script>
+</body>
+</html>

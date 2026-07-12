@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — MaintainQR</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <a href="index.html" class="auth-card__back">← Back to MaintainQR</a>
+
+    <div class="role-switch">
+      <button data-role="admin" type="button">Admin</button>
+      <button data-role="technician" type="button">Technician</button>
+      <button data-role="user" type="button">User</button>
+    </div>
+
+    <h2>Log in as <span id="roleLabel">User</span></h2>
+    <p class="sub">Enter your credentials to open your dashboard.</p>
+
+    <form id="loginForm" class="mt-24" novalidate>
+      <div class="field" id="emailField">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@organization.com" autocomplete="username">
+        <div class="field-error"></div>
+      </div>
+      <div class="field" id="passwordField">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        <div class="field-error"></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Log in</button>
+    </form>
+
+    <div class="demo-creds" id="demoCreds"></div>
+
+    <p class="auth-foot">Don't have an account? <a href="signup.html" id="signupLink">Sign up</a></p>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script>initLoginPage();</script>
+</body>
+</html>

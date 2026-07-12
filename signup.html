@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — MaintainQR</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <a href="index.html" class="auth-card__back">← Back to MaintainQR</a>
+
+    <div class="role-switch">
+      <button data-role="admin" type="button">Admin</button>
+      <button data-role="technician" type="button">Technician</button>
+      <button data-role="user" type="button">User</button>
+    </div>
+
+    <h2>Create your <span id="roleLabel">User</span> account</h2>
+    <p class="sub">Takes about thirty seconds. Your data stays on this device.</p>
+
+    <form id="signupForm" class="mt-24" novalidate>
+      <div class="field" id="nameField">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="Jane Doe" autocomplete="name">
+        <div class="field-error"></div>
+      </div>
+      <div class="field" id="emailField">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@organization.com" autocomplete="username">
+        <div class="field-error"></div>
+      </div>
+      <div class="field" id="passwordField">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="new-password">
+        <div class="field-hint">At least 6 characters, with a letter and a number.</div>
+        <div class="field-error"></div>
+      </div>
+      <div class="field" id="confirmField">
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" placeholder="••••••••" autocomplete="new-password">
+        <div class="field-error"></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Create account</button>
+    </form>
+
+    <p class="auth-foot">Already have an account? <a href="login.html" id="loginLink">Log in</a></p>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script>initSignupPage();</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — MaintainQR</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container dash-shell">
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">QR</span>
+      <span>MaintainQR<small>Admin dashboard</small></span>
+    </a>
+    <div class="topbar__actions">
+      <button class="btn btn--icon" data-theme-toggle onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div id="userChip"></div>
+    </div>
+  </header>
+
+  <div class="stat-grid mt-24">
+    <div class="stat-card"><div class="stat-card__label">Registered assets</div><div class="stat-card__value" id="statAssets">0</div></div>
+    <div class="stat-card"><div class="stat-card__label">Pending</div><div class="stat-card__value" id="statPending">0</div></div>
+    <div class="stat-card"><div class="stat-card__label">In progress</div><div class="stat-card__value" id="statProgress">0</div></div>
+    <div class="stat-card"><div class="stat-card__label">Completed</div><div class="stat-card__value" id="statDone">0</div></div>
+  </div>
+
+  <div class="dash-tabs">
+    <button class="active" data-tab="tab-overview">Overview</button>
+    <button data-tab="tab-assets">Assets &amp; QR Tags</button>
+    <button data-tab="tab-reports">Reports</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="dash-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Requests by status</h3>
+        <canvas id="statusChart" style="width:100%;height:220px;margin-top:12px"></canvas>
+      </div>
+      <div class="card">
+        <h3>Recent activity</h3>
+        <div class="log-list mt-16" id="logList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSETS -->
+  <section id="tab-assets" class="dash-panel">
+    <div class="grid-2" style="grid-template-columns: 380px 1fr; align-items:start;">
+      <div class="card">
+        <h3>Register a new asset</h3>
+        <p class="text-dim text-sm mt-8">Generates a unique QR tag automatically.</p>
+        <form id="addProductForm" class="mt-16">
+          <div class="field"><label for="pName">Asset name</label><input id="pName" placeholder="e.g. HP LaserJet Pro M404"></div>
+          <div class="field-row">
+            <div class="field"><label for="pCategory">Category</label><input id="pCategory" placeholder="Printer"></div>
+            <div class="field"><label for="pCompany">Company</label><input id="pCompany" placeholder="HP"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="pDate">Purchase date</label><input type="date" id="pDate"></div>
+            <div class="field"><label for="pPrice">Price (PKR)</label><input type="number" id="pPrice" placeholder="45000"></div>
+          </div>
+          <div class="field"><label for="pDesc">Notes</label><textarea id="pDesc" placeholder="Location, model notes, anything useful for the technician."></textarea></div>
+          <button type="submit" class="btn btn--primary btn--block">Register &amp; generate QR</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="toolbar">
+          <input type="search" id="productSearch" placeholder="Search assets…" style="min-width:220px">
+          <div class="spacer"></div>
+          <span class="text-faint text-sm">Tap "View QR" to print or download a tag</span>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="tab-reports" class="dash-panel">
+    <div class="toolbar">
+      <select id="reportFilter">
+        <option value="all">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input type="search" id="reportSearch" placeholder="Search by asset, user, or technician…" style="min-width:260px">
+    </div>
+    <div id="reportsTableWrap"></div>
+  </section>
+</div>
+
+<!-- QR modal -->
+<div class="modal-backdrop" id="qrModal" hidden>
+  <div class="modal">
+    <div class="modal__head">
+      <h3 id="modalTitle">Asset QR Tag</h3>
+      <button class="btn btn--ghost btn--sm" onclick="closeQrModal()">✕</button>
+    </div>
+    <div class="product-detail__qr" id="qrModalTarget"></div>
+    <p class="text-faint text-sm mt-16 mono" id="modalUrl" style="word-break:break-all"></p>
+    <div class="flex gap-8 mt-16">
+      <button class="btn btn--primary" onclick="printQrTag()">Print / Save as PDF</button>
+      <button class="btn btn--outline" onclick="closeQrModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/admin.js"></script>
+<script>initAdminDashboard();</script>
+</body>
+</html>
